@@ -16,10 +16,13 @@ Pokémon Trainer's Squirtle is left vanilla.
 ## AI disclosure
 
 These plugins were developed with AI assistance. **Claude (Anthropic)** wrote
-most of the code, in Claude Code sessions. Oreo162 designed the moves and
-directed the work: frame data, damage, counter rules and how each effect should
-look and feel. Oreo162 also tested every build in game and fed back changes, and
-made the cut-in art. The AI Usage section on the GameBanana page reflects this.
+most of the code, in Claude Code sessions. The ideas are Oreo162's. Oreo162
+created both moves and decided their appearance and function: which effects
+appear where and when, frame data, damage, knockback and the counter rules.
+Oreo162 tested every build on hardware and sent back the changes that drove
+each revision. That was 90+ iterations for Shell Smash and about 30 for the Final
+Smash. Oreo162 also made the cut-in art and the announcer call. The AI Usage
+section on the GameBanana page reflects this.
 
 ## Building
 
