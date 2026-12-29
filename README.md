@@ -7,7 +7,7 @@ https://gamebanana.com/mods/763559
 | Folder | Builds | What it does |
 |---|---|---|
 | `solomoves/` | `libsolo_moves.nro` | Solo Squirtle's Down-B, **Shell Smash**: the shell counter, charge, burst and the 8 shell fragments. It also points the solo fighter's move list at its own page. |
-| `hydro/` | `libhydro_vortex.nro` | The Final Smash, **Z-Hydro Vortex**: the Waterium Z cut-in (`src/cutin/*.bntx`), the vortex, the pull and the finisher. |
+| `hydro/` | `libhydro_vortex.nro` | The Final Smash, **Z-Hydro Vortex**: the vortex, the pull and the finisher. Its cut-in code (`src/cutin.rs`) makes the game show solo Squirtle's own cut-in pictures. Those images are in the mod folder, not in this plugin. |
 | `results/` | `libsolo_results.nro` | Results-screen fix so the solo fighter shows up correctly. |
 
 The code only affects the solo Squirtle added through The CSK Collection.
@@ -22,9 +22,11 @@ appear where and when, frame data, damage, knockback and the counter rules.
 The numbers come from Oreo162's testing. Oreo162 asked for each value to go up or
 down, gave exact figures or an acceptable range, and rejected values that didn't
 meet those criteria. Oreo162 tested every build on hardware and sent back the
-changes that drove each revision. That was 90+ iterations for Shell Smash and about 30 for the Final
-Smash. Oreo162 also made the cut-in art and the announcer call. The AI Usage
-section on the GameBanana page reflects this.
+changes that drove each revision. That was 120+ hand-tested versions: 98 for Shell Smash and 29 for the Final
+Smash. Oreo162 also made the Final Smash cut-in art and the move icons, which are
+in the mod folder, not in these plugins. The Squirtle announcer call was made
+with NiceVoice (AI voice tool). The AI Usage section on the GameBanana page
+reflects all of this.
 
 ## Building
 
@@ -56,6 +58,4 @@ Target: Super Smash Bros. Ultimate 13.0.5. The plugins check the game version.
 
 © Oreo162. Licensed under
 [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/), the same
-terms as the mod. You can read and build it; for anything else, ask first.
-The cut-in images in `hydro/src/cutin/` are part of the mod's art and are covered
-by the same terms.
+terms as the mod. You can read and build it. For anything else, ask first.
