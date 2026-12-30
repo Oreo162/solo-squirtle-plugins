@@ -1,18 +1,17 @@
-//! Lets a single-slot (solo) Pokemon be seen when it loses (13.0.5).
-//!
-//! The game's own "game_lose" script for Squirtle turns the whole
-//! model off, because in the normal game only the Trainer is shown clapping. A solo Pokemon
-//! has no Trainer, so its model is left on. A Trainer's Pokemon keeps the normal behavior.
-//!
-//! Solo is the same test the Final Smash uses (no link to a Trainer), watched during the
-//! match. A Pokemon that was never seen in a match, or was ever linked, is hidden as normal.
-//!
-//! The victory screen stands every loser on the same floor, which leaves a solo Squirtle
-//! low in its clapping window. They are lifted until the top of the model is level
-//! with Mario's (heights measured from each model in its own losing animation). The No Contest
-//! screen plays the same losing animation on the open stage, so the lift is limited to the spot
-//! where the clapping window's losers stand.
-#![feature(proc_macro_hygiene)]
+// Lets a single-slot (solo) Pokemon be seen when it loses (13.0.5).
+//
+// The game's own "game_lose" script for Squirtle turns the whole
+// model off, because in the normal game only the Trainer is shown clapping. A solo Pokemon
+// has no Trainer, so its model is left on. A Trainer's Pokemon keeps the normal behavior.
+//
+// Solo is the same test the Final Smash uses (no link to a Trainer), watched during the
+// match. A Pokemon that was never seen in a match, or was ever linked, is hidden as normal.
+//
+// The victory screen stands every loser on the same floor, which leaves a solo Squirtle
+// low in its clapping window. They are lifted until the top of the model is level
+// with Mario's (heights measured from each model in its own losing animation). The No Contest
+// screen plays the same losing animation on the open stage, so the lift is limited to the spot
+// where the clapping window's losers stand.
 
 use smash::app::lua_bind::*;
 use smash::phx::Vector3f;
@@ -139,8 +138,7 @@ fn log(line: &str) {
 
 const SQUIRTLE_COSTUMES: [usize; 8] = [0, 1, 2, 3, 4, 5, 6, 7];
 
-#[skyline::main(name = "solo_results")]
-pub fn main() {
+pub fn install() {
     for name in POKEMON {
         // Ultimate S (and any mod that does the same) installs its Squirtle scripts for costumes 0-7
         // only. Smashline then ignores every script that was installed without a costume list for

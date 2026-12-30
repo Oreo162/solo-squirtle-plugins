@@ -85,7 +85,7 @@ extern "C" fn on_labels(hash: u64, data: *mut u8, length: usize, out_size: &mut 
     let mut len = 0;
     // Loads the file as it would be without us: another mod's copy or the game's.
     if !unsafe { arcrop_load_file(hash, data, length, &mut len) } {
-        crate::log("labels: could not load soundlabelinfo.sli, left as is");
+        super::log("labels: could not load soundlabelinfo.sli, left as is");
         return false;
     }
     let buf = unsafe { std::slice::from_raw_parts_mut(data, length) };
@@ -93,15 +93,15 @@ extern "C" fn on_labels(hash: u64, data: *mut u8, length: usize, out_size: &mut 
         Some(out) if out.len() <= length => {
             buf[..out.len()].copy_from_slice(&out);
             *out_size = out.len();
-            crate::log(&format!("labels: added Squirtle labels, {} -> {} bytes", len, out.len()));
+            super::log(&format!("labels: added Squirtle labels, {} -> {} bytes", len, out.len()));
         }
         Some(out) => {
             *out_size = len;
-            crate::log(&format!("labels: no room ({} > {}), left as is", out.len(), length));
+            super::log(&format!("labels: no room ({} > {}), left as is", out.len(), length));
         }
         None => {
             *out_size = len;
-            crate::log("labels: Squirtle labels already present");
+            super::log("labels: Squirtle labels already present");
         }
     }
     true

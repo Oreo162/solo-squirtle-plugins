@@ -1292,14 +1292,13 @@ mod perf;
 
 const SQUIRTLE_COSTUMES: [usize; 8] = [0, 1, 2, 3, 4, 5, 6, 7];
 
-#[skyline::main(name = "solo_moves")]
-pub fn main() {
+pub fn install() {
     if std::path::Path::new("sd:/ultimate/solo_verbose.txt").exists() { VERBOSE.store(true, Ordering::Relaxed); }
     perf::init();
     labels::install();
     install_shell_fragments();
     install_counter_shield_events();
-    log("solo_moves release 1.0.1 (from v102, Squirtle only) loaded");
+    log("solo_squirtle 1.0.2: moves loaded");
     // Ultimate S (and any mod that does the same) installs its Squirtle scripts for costumes 0-7
     // only. Smashline then ignores every script that was installed without a costume list for
     // those costumes. So ours carry the same list, which Smashline shares between the two.

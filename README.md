@@ -6,9 +6,9 @@ https://gamebanana.com/mods/763559
 
 | Folder | Builds | What it does |
 |---|---|---|
-| `solomoves/` | `libsolo_moves.nro` | Solo Squirtle's Down-B, **Shell Smash**: the shell counter, charge, burst and the 8 shell fragments. It also points the solo fighter's move list at its own page, and adds the mod's 5 sound labels to `soundlabelinfo.sli` as it loads (`src/labels.rs`). `src/perf.rs` is a frame timing probe for testing, off unless `sd:/ultimate/solo_perf.txt` exists. |
-| `hydro/` | `libhydro_vortex.nro` | The Final Smash, **Z-Hydro Vortex**: the vortex, the pull and the finisher. Its cut-in code (`src/cutin.rs`) makes the game show solo Squirtle's own cut-in pictures. Those images are in the mod folder, not in this plugin. |
-| `results/` | `libsolo_results.nro` | Results-screen fix so the solo fighter shows up correctly. |
+| `solo_squirtle/` | `libsolo_squirtle.nro` | Everything, in one plugin since 1.0.2. `src/moves/` is Down B, **Shell Smash**: the shell counter, charge, burst and the 8 shell fragments. It also points the solo fighter's move list at its own page, and adds the mod's 5 sound labels to `soundlabelinfo.sli` as it loads (`labels.rs`). `perf.rs` is a frame timing probe for testing, off unless `sd:/ultimate/solo_perf.txt` exists. `src/hydro/` is the Final Smash, **Z-Hydro Vortex**: the vortex, the pull and the finisher, plus the cut-in and results screen pictures (`cutin.rs`). `src/results.rs` keeps solo Squirtle visible on the results screen when he loses. |
+
+1.0.1 and older shipped these as three plugins (`libsolo_moves.nro`, `libhydro_vortex.nro`, `libsolo_results.nro`). `libsolo_squirtle.nro` stays off while any of them is still installed.
 
 The code only affects the solo Squirtle added through The CSK Collection.
 Pokémon Trainer's Squirtle is left vanilla.
@@ -16,6 +16,12 @@ Pokémon Trainer's Squirtle is left vanilla.
 `motion/motion_list.motdiff` is the ARCropolis motion list patch the mod ships in each `fighter/pzenigame/motion/body/c0X` folder. It adds the 7 new animations on top of whichever `motion_list.bin` is loaded. It uses the YAML style of serde_yaml 0.8, which is what ARCropolis 4.1.4 reads.
 
 ## Changelog
+
+**v1.0.2**
+
+- One plugin instead of three (`solo_squirtle/`), same behavior.
+- The database file now sets Squirtle's portrait positions (`layout_database_entries`, values from the game's own Squirtle entry).
+- Credits: VERNON, for the solo Pokémon slot research.
 
 **v1.0.1**
 
@@ -54,16 +60,14 @@ Requirements:
   [smashline 2](https://github.com/HDR-Development/smashline) and smash-script.
 
 ```
-cd solomoves && cargo skyline build --release
-cd ../hydro   && cargo skyline build --release
-cd ../results && cargo skyline build --release
+cd solo_squirtle && cargo skyline build --release
 ```
 
-The `.nro` files end up in `target/aarch64-skyline-switch/release/`.
+The `.nro` file ends up in `target/aarch64-skyline-switch/release/`.
 
 The release builds also passed a path remap so that no local folder names end up
 in the binaries. Built that way from this folder, the output is byte-identical to
-the `.nro` files in the GameBanana download:
+the `.nro` file in the GameBanana download:
 
 ```
 CARGO_ENCODED_RUSTFLAGS="$(printf -- '--cfg\x1fskyline_std_v3\x1f--remap-path-prefix=%s=/build' "$HOME")" cargo skyline build --release

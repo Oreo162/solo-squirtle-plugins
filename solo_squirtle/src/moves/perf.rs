@@ -21,7 +21,7 @@ const SLOW_MS: u128 = 25;
 pub fn init() {
     if std::path::Path::new("sd:/ultimate/solo_perf.txt").exists() {
         ON.store(true, Ordering::Relaxed);
-        crate::log_raw("perf probe on");
+        super::log_raw("perf probe on");
     }
 }
 
@@ -50,13 +50,13 @@ pub unsafe fn frame(e: usize, in_move: bool) {
     if FRAME[e] > 1 && dt > SLOW_MS {
         SLOW[e] += 1;
         WORST[e] = WORST[e].max(dt);
-        crate::log_raw(&format!("perf use={} frame={} gap={}ms in_move={}", USES[e], FRAME[e], dt, in_move));
+        super::log_raw(&format!("perf use={} frame={} gap={}ms in_move={}", USES[e], FRAME[e], dt, in_move));
     }
     if !in_move {
         AFTER[e] += 1;
         if AFTER[e] >= AFTER_FRAMES {
             WATCHING[e] = false;
-            crate::log_raw(&format!(
+            super::log_raw(&format!(
                 "perf use={} done: {} frames, {} slow, worst {}ms",
                 USES[e], FRAME[e], SLOW[e], WORST[e]
             ));

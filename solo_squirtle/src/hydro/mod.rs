@@ -903,8 +903,7 @@ extern "C" fn track_color(f: &mut L2CFighterCommon) {
 
 const SQUIRTLE_COSTUMES: [usize; 8] = [0, 1, 2, 3, 4, 5, 6, 7];
 
-#[skyline::main(name = "hydro_vortex")]
-pub fn main() {
+pub fn install() {
     cutin::install();
     // Ultimate S (and any mod that does the same) installs its Squirtle scripts for costumes 0-7
     // only. Smashline then ignores every script that was installed without a costume list for
