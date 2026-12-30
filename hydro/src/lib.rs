@@ -77,7 +77,7 @@ const DRAG_RANGE: f32 = 140.;
 const DRAG_SPEED: f32 = 1.0;
 // How far to the side someone can be and still be lifted off the ground from below him.
 const DRAG_LIFT_WIDTH: f32 = 30.;
-// How fast they rise: faster than anyone can fall, so the lift isn't cancelled by gravity.
+// How fast they rise: faster than anyone can fall, so the lift isn't canceled by gravity.
 const DRAG_LIFT_SPEED: f32 = 2.0;
 // Frames the pull takes to widen to full, keeping pace with the water as it grows.
 const PULL_GROW: f32 = 68.;
@@ -118,7 +118,7 @@ const SHIFT: f32 = 20.;
 // The small swirl he floats on while posing in midair: width and height.
 const HOVER_WIDTH: f32 = 0.95;
 const HOVER_HEIGHT: f32 = 0.75;
-// How far the dense water of a funnel reaches past its centre toward the wide end.
+// How far the dense water of a funnel reaches past its center toward the wide end.
 const LIP: f32 = 3.;
 // The midair finisher: spirals that bloom out of the middle, toward the camera.
 const BURSTS: usize = 2;
@@ -132,7 +132,7 @@ const SPLASH_HEIGHT: f32 = 1.0;
 const SPLASH_EVERY: i32 = 45;
 // The splash is kept see-through so the funnels read through it.
 const SPLASH_ALPHA: f32 = 0.55;
-// How far a standing funnel reaches below its centre, per unit of height.
+// How far a standing funnel reaches below its center, per unit of height.
 const FOOT: f32 = 11.;
 // On the ground the water and its hitboxes are drawn in to this much of the midair size.
 const GROUND_SIZE: f32 = 0.8;
@@ -884,10 +884,33 @@ unsafe extern "C" fn end(f: &mut L2CFighterCommon) -> L2CValue {
 // them, so they are emptied and the status above drives everything.
 unsafe extern "C" fn nothing(_: &mut smash::lua2cpp::L2CAgentBase) {}
 
+// Remembers each player's Squirtle color for the results screen's stock icons.
+extern "C" fn track_color(f: &mut L2CFighterCommon) {
+    unsafe {
+    if smash::app::stage::get_stage_id() == 0x136 {
+        cutin::on_results();
+        return;
+    }
+    let m = f.module_accessor;
+    cutin::track(
+        entry(f),
+        WorkModule::get_int(m, *FIGHTER_INSTANCE_WORK_ID_INT_COLOR),
+        !solo(f),
+        StatusModule::status_kind(m) == *FIGHTER_STATUS_KIND_ENTRY,
+    );
+    }
+}
+
+const SQUIRTLE_COSTUMES: [usize; 8] = [0, 1, 2, 3, 4, 5, 6, 7];
+
 #[skyline::main(name = "hydro_vortex")]
 pub fn main() {
     cutin::install();
+    // Ultimate S (and any mod that does the same) installs its Squirtle scripts for costumes 0-7
+    // only. Smashline then ignores every script that was installed without a costume list for
+    // those costumes. So ours carry the same list, which Smashline shares between the two.
     let agent = &mut Agent::new("pzenigame");
+    agent.set_costume(SQUIRTLE_COSTUMES.to_vec());
     for script in [
         "game_final", "effect_final", "sound_final", "expression_final",
         "game_finalair", "effect_finalair", "sound_finalair", "expression_finalair",
@@ -903,6 +926,7 @@ pub fn main() {
         agent.acmd(script, nothing, Priority::Default);
     }
     agent
+        .on_line(Main, track_color)
         .status(Main, *FIGHTER_STATUS_KIND_FINAL, start)
         .status(End, *FIGHTER_STATUS_KIND_FINAL, end)
         .install();

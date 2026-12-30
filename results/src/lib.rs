@@ -2,7 +2,7 @@
 //!
 //! The game's own "game_lose" script for Squirtle turns the whole
 //! model off, because in the normal game only the Trainer is shown clapping. A solo Pokemon
-//! has no Trainer, so its model is left on. A Trainer's Pokemon keeps the normal behaviour.
+//! has no Trainer, so its model is left on. A Trainer's Pokemon keeps the normal behavior.
 //!
 //! Solo is the same test the Final Smash uses (no link to a Trainer), watched during the
 //! match. A Pokemon that was never seen in a match, or was ever linked, is hidden as normal.
@@ -137,10 +137,16 @@ fn log(line: &str) {
     }
 }
 
+const SQUIRTLE_COSTUMES: [usize; 8] = [0, 1, 2, 3, 4, 5, 6, 7];
+
 #[skyline::main(name = "solo_results")]
 pub fn main() {
     for name in POKEMON {
+        // Ultimate S (and any mod that does the same) installs its Squirtle scripts for costumes 0-7
+        // only. Smashline then ignores every script that was installed without a costume list for
+        // those costumes. So ours carry the same list, which Smashline shares between the two.
         Agent::new(name)
+            .set_costume(SQUIRTLE_COSTUMES.to_vec())
             .on_line(Main, watch)
             .acmd("game_lose", game_lose, Priority::Default)
             .install();

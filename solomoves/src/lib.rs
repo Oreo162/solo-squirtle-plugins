@@ -80,6 +80,7 @@ unsafe fn sq_big_frags(m: *mut smash::app::BattleObjectModuleAccessor, k: i32) {
             if made >= 7 { continue; }
             made += 1;
             h = EffectModule::req(m, Hash40::new("pzenigame_shell_fragment"), &pos, &rot, SQ_BIG_SCALE, 0, -1, false, 0) as u32;
+            tint_fragment(m, h);
             SQ_BIG[e][i] = h;
         }
         if h != 0 && EffectModule::is_exist_effect(m, h) {
@@ -124,6 +125,7 @@ unsafe fn sq_update_shard(m: *mut smash::app::BattleObjectModuleAccessor, i: usi
     let mut h = SQ_SHARD_HANDLES[e][i];
     if h == 0 || !EffectModule::is_exist_effect(m, h) {
         h = EffectModule::req(m, Hash40::new("pzenigame_shell_fragment"), &pos, &rot, 1.0, 0, -1, false, 0) as u32;
+        tint_fragment(m, h);
         SQ_SHARD_HANDLES[e][i] = h;
     }
     if h != 0 && EffectModule::is_exist_effect(m, h) {
@@ -233,6 +235,40 @@ unsafe fn can_start(status: i32) -> bool {
         || status == *FIGHTER_STATUS_KIND_RUN_BRAKE
         || status == *FIGHTER_STATUS_KIND_TURN_DASH
         || status == *FIGHTER_STATUS_KIND_TURN_RUN
+}
+
+// 1.0.1: shell fragments take the color of each costume's shell. The fragment model in the
+// effect file is gray (same shading, no color of its own) and drawn with a white layer color,
+// so this tint is the whole color. Each value is that costume's back plate color, the average
+// of the shell in its body texture, made 2.4 times brighter in linear light so the fragments
+// read like the lit shell, then divided by the gray model's 0.766 average. EffectForge renders
+// of all eight match the shell hues. Slots past 8 use costume 1's brown.
+const SHELL_TINTS: [(f32, f32, f32); 8] = [
+    (0.517, 0.161, 0.019), // 1 brown #714012
+    (0.747, 0.1, 0.146), // 2 crimson #86323D
+    (0.161, 0.416, 0.151), // 3 green #40663E
+    (0.998, 0.32, 0.621), // 4 pink #995A7B
+    (0.771, 0.676, 0.1), // 5 olive #888032
+    (0.914, 0.914, 0.914), // 6 gray #939393
+    (0.111, 0.214, 0.449), // 7 navy #2F425F, 1.25x brighter: the darkest shell read too dark on screen
+    (0.209, 0.1, 0.258), // 8 purple #493251
+];
+
+unsafe fn tint_fragment(m: *mut smash::app::BattleObjectModuleAccessor, handle: u32) {
+    if handle == 0 {
+        return;
+    }
+    let color = WorkModule::get_int(m, *FIGHTER_INSTANCE_WORK_ID_INT_COLOR);
+    let (r, g, b) = usize::try_from(color).ok().and_then(|c| SHELL_TINTS.get(c)).copied().unwrap_or(SHELL_TINTS[0]);
+    EffectModule::set_rgb(m, handle, r, g, b);
+}
+
+// Being sent flying by a hit, from the start of hitstun until tumble or landing.
+unsafe fn is_launched(status: i32) -> bool {
+    status == *FIGHTER_STATUS_KIND_DAMAGE_AIR
+        || status == *FIGHTER_STATUS_KIND_DAMAGE_FLY
+        || status == *FIGHTER_STATUS_KIND_DAMAGE_FLY_ROLL
+        || status == *FIGHTER_STATUS_KIND_DAMAGE_FLY_METEOR
 }
 
 // ---- trigger: solos never enter SPECIAL_LW on their own, so push them into it on Down+B
@@ -486,11 +522,15 @@ unsafe fn register_sq_counter(m: *mut smash::app::BattleObjectModuleAccessor) ->
     }
 
     // v97: radius 10 like Marth's counter, raised so the sphere sits on the ground instead of reaching below it; it still covers his whole body.
-    let center = [0.0, 10.0, 0.0, 0.0];
+    // 1.0.1: the sphere is made once per fighter and kept, so one size serves ground and air.
+    // Center 8 and radius 9 cover him from 1 unit under his feet to 17 up (his model stands
+    // about 16 tall), which catches attacks from below in the air without reaching past him.
+    let (height, radius) = (8.0, 9.0);
+    let center = [0.0, height, 0.0, 0.0];
     let part = CounterShieldPart {
         from: center,
         to: center,
-        radius: 10.0,
+        radius,
         padding: 0,
         bone: Hash40::new("top").hash,
         collision_kind: 2,
@@ -588,6 +628,10 @@ extern "C" fn sq_line(fighter: &mut L2CFighterCommon) {
             SQ_AIR_USED[idx] = false;
             SQ_AIR_ACTIVE[idx] = false;
         }
+        // 1.0.1: being hit gives the air version back, like recovery moves in the base game.
+        if is_launched(StatusModule::status_kind(boma)) {
+            SQ_AIR_USED[idx] = false;
+        }
     }
 
     unsafe {
@@ -617,7 +661,10 @@ extern "C" fn sq_line(fighter: &mut L2CFighterCommon) {
             SQ_ATK_HOLD[e] = true;
         }
         // v87: an aerial is interruptible (FAF) well before its animation/status ends; start then, like other specials.
-        let startable = can_start(st) || (st == *FIGHTER_STATUS_KIND_ATTACK_AIR && CancelModule::is_enable_cancel(m));
+        // 1.0.1: once hitstun ends he can act out of a launch, before the tumble animation starts.
+        let startable = can_start(st)
+            || (st == *FIGHTER_STATUS_KIND_ATTACK_AIR && CancelModule::is_enable_cancel(m))
+            || (is_launched(st) && WorkModule::is_flag(m, *FIGHTER_STATUS_DAMAGE_FLAG_END_REACTION));
         let held_request = SQ_ATK_HOLD[e] && b_held && sy < -0.5 && startable;
         let requested = cmd_requested || held_request;
         if held_request { SQ_ATK_HOLD[e] = false; }
@@ -1243,6 +1290,8 @@ unsafe fn shield_dump(m: *mut smash::app::BattleObjectModuleAccessor, tag: &str)
 mod labels;
 mod perf;
 
+const SQUIRTLE_COSTUMES: [usize; 8] = [0, 1, 2, 3, 4, 5, 6, 7];
+
 #[skyline::main(name = "solo_moves")]
 pub fn main() {
     if std::path::Path::new("sd:/ultimate/solo_verbose.txt").exists() { VERBOSE.store(true, Ordering::Relaxed); }
@@ -1251,7 +1300,11 @@ pub fn main() {
     install_shell_fragments();
     install_counter_shield_events();
     log("solo_moves release 1.0.1 (from v102, Squirtle only) loaded");
+    // Ultimate S (and any mod that does the same) installs its Squirtle scripts for costumes 0-7
+    // only. Smashline then ignores every script that was installed without a costume list for
+    // those costumes. So ours carry the same list, which Smashline shares between the two.
     Agent::new("pzenigame")
+        .set_costume(SQUIRTLE_COSTUMES.to_vec())
         .on_line(Main, sq_line)
         .status(Pre, *FIGHTER_STATUS_KIND_SPECIAL_LW, sq_pre)
         .status(Main, *FIGHTER_STATUS_KIND_SPECIAL_LW, sq_main)
@@ -1398,6 +1451,7 @@ unsafe extern "C" fn fragment_main(w: &mut L2CWeaponCommon) -> L2CValue {
     log(&format!("v73 frag {} spawn slot={} pos=({:.1},{:.1}) used_slots={}", i, slot, pos.x, pos.y, (0..128).filter(|&q| SQ_FRAGMENTS[q].object!=0).count()));
     let rot=Vector3f{x:i as f32*45.0,y:0.0,z:i as f32*45.0};
     let effect=EffectModule::req(owner,Hash40::new("pzenigame_shell_fragment"),&pos,&rot,1.0,0,-1,false,0) as u32;
+    tint_fragment(owner, effect);
     SQ_FRAGMENTS[slot]=ShellFragment { burst_x: PostureModule::pos_x(owner), burst_y: PostureModule::pos_y(owner)+5.0, independent: false,
         object:m as usize,age:0,index:i,vx:dx*2.75*lr*SQ_FRAG_SLOW,
         vy:dy*2.75*SQ_FRAG_SLOW,effect,owner:owner_id,wait:0,seek:0,seek_frames:0
