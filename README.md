@@ -15,6 +15,21 @@ Pokémon Trainer's Squirtle is left vanilla.
 
 `motion/motion_list.motdiff` is the ARCropolis motion list patch the mod ships in each `fighter/pzenigame/motion/body/c0X` folder. It adds the 7 new animations on top of whichever `motion_list.bin` is loaded. It uses the YAML style of serde_yaml 0.8, which is what ARCropolis 4.1.4 reads.
 
+## Changelog
+
+**v1.0.1**
+
+- Works with Ultimate S (tested with Ultimate S 5.1.0 on Smash 13.0.5). All three plugins now register their Squirtle scripts for costumes 0 to 7, which Smashline needs when another mod (like Ultimate S) installs Squirtle scripts with a costume list. Before, Down B and the Final Smash went back to vanilla while Ultimate S was on.
+- The mod no longer ships whole copies of soundlabelinfo.sli and motion_list.bin. `libsolo_moves.nro` adds the 5 sound labels as the game loads the file (`solomoves/src/labels.rs`), and `motion/motion_list.motdiff` adds the 7 animations on top of whatever motion list is loaded.
+- The KO tally on the results screen shows Squirtle's head instead of Pokémon Trainer's (`hydro/src/cutin.rs`).
+- Shell Smash in the air: the counter sphere now covers attacks from below, getting launched gives the air version back, and Down B can start as soon as hitstun ends.
+- Shell fragments now match the shell color of each of the 8 skins (`EffectModule::set_rgb` per costume).
+- `libsolo_results.nro` only writes logs when `sd:/ultimate/solo_verbose.txt` exists, like the other two.
+
+**v1.0**
+
+- First release.
+
 ## AI disclosure
 
 These plugins were developed with AI assistance. **Claude (Anthropic)** wrote
