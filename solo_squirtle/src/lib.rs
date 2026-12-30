@@ -6,6 +6,11 @@ mod hydro;
 mod moves;
 mod results;
 
+extern "C" {
+    /// From The CSK Collection (libthe_csk_collection.nro), as declared in the_csk_collection_api.
+    fn add_narration_characall_entry(name: *mut i8) -> bool;
+}
+
 #[skyline::main(name = "solo_squirtle")]
 pub fn main() {
     // 1.0.1 and older came as three plugins. If any of them is still installed, it already
@@ -18,6 +23,11 @@ pub fn main() {
             return;
         }
     }
+    // Registers the announcer call with The CSK Collection directly, the way Ultimate S registers its
+    // calls. CSK's automatic scan of the announcer folder alone can miss it when other mods add calls.
+    let name = std::ffi::CString::new("vc_narration_characall_oc_squirtle").unwrap();
+    let added = unsafe { add_narration_characall_entry(name.into_raw() as _) };
+    println!("[solo_squirtle] announcer call registered with The CSK Collection: {added}");
     moves::install();
     hydro::install();
     results::install();
