@@ -20,7 +20,8 @@ Pokémon Trainer's Squirtle is left vanilla.
 **v1.0.2**
 
 - One plugin instead of three (`solo_squirtle/`), same behavior.
-- The database file now sets Squirtle's portrait positions (`layout_database_entries`, values from the game's own Squirtle entry).
+- The database file now sets Squirtle's portrait positions (`layout_database_entries`, tuned in game from the game's own Squirtle entry).
+- The announcer call is registered with The CSK Collection's `add_narration_characall_entry`, the way Ultimate S registers its calls. The automatic scan of the announcer folder alone missed it when other mods added calls.
 - Credits: VERNON, for the solo Pokémon slot research.
 
 **v1.0.1**
