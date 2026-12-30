@@ -50,8 +50,8 @@ entry = {
     "is_called_pokemon": False,                      # not called out by a Trainer
     "is_patch": c["is_patch"],
     "is_dlc": c["is_dlc"],
-    "exhibit_year": c["exhibit_year"],
-    "exhibit_day_order": c["exhibit_day_order"],
+    "exhibit_year": -1,                              # as in 1.0.1 (tested). Trainer's Squirtle has 1996 / 22701
+    "exhibit_day_order": -1,
     "extra_index_maps": {"color_num": c["color_num"], **{f"n{i:02d}_index": c[f"n{i:02d}_index"] for i in range(8)}},
     "extra_hash_maps": {
         "original_chara_hash": "ui_chara_zenigame",
@@ -66,6 +66,10 @@ for k, v in l.items():
         continue
     if str(k).startswith("0x"):
         sys.exit(f"unnamed layout field {k}")
+    if str(k).startswith("chara_3_"):
+        # Trainer's Squirtle values frame the Pokemon for a spot beside the Trainer, so on a fighter's own
+        # cards they sit too low (tested). With no values at all he sits too high. Halfway between the two.
+        v = v / 2 if "offset" in str(k) else (v + 1.0) / 2
     layout[k] = round(v, 4) if isinstance(v, float) else v
 doc = {"character_database_entries": [entry], "layout_database_entries": [layout],
        "fighter_jingle": {"ui_chara_zenigame": "z28_f_ptrainer"}}
