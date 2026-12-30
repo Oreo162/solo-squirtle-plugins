@@ -6,12 +6,14 @@ https://gamebanana.com/mods/763559
 
 | Folder | Builds | What it does |
 |---|---|---|
-| `solomoves/` | `libsolo_moves.nro` | Solo Squirtle's Down-B, **Shell Smash**: the shell counter, charge, burst and the 8 shell fragments. It also points the solo fighter's move list at its own page. |
+| `solomoves/` | `libsolo_moves.nro` | Solo Squirtle's Down-B, **Shell Smash**: the shell counter, charge, burst and the 8 shell fragments. It also points the solo fighter's move list at its own page, and adds the mod's 5 sound labels to `soundlabelinfo.sli` as it loads (`src/labels.rs`). |
 | `hydro/` | `libhydro_vortex.nro` | The Final Smash, **Z-Hydro Vortex**: the vortex, the pull and the finisher. Its cut-in code (`src/cutin.rs`) makes the game show solo Squirtle's own cut-in pictures. Those images are in the mod folder, not in this plugin. |
 | `results/` | `libsolo_results.nro` | Results-screen fix so the solo fighter shows up correctly. |
 
 The code only affects the solo Squirtle added through The CSK Collection.
 Pokémon Trainer's Squirtle is left vanilla.
+
+`motion/motion_list.motdiff` is the ARCropolis motion list patch the mod ships in each `fighter/pzenigame/motion/body/c0X` folder. It adds the 7 new animations on top of whichever `motion_list.bin` is loaded.
 
 ## AI disclosure
 

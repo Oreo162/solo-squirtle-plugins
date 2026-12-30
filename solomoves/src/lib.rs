@@ -1239,12 +1239,15 @@ unsafe fn shield_dump(m: *mut smash::app::BattleObjectModuleAccessor, tag: &str)
     log(&out);
 }
 
+mod labels;
+
 #[skyline::main(name = "solo_moves")]
 pub fn main() {
     if std::path::Path::new("sd:/ultimate/solo_verbose.txt").exists() { VERBOSE.store(true, Ordering::Relaxed); }
+    labels::install();
     install_shell_fragments();
     install_counter_shield_events();
-    log("solo_moves release 1.0 (from v102, Squirtle only) loaded");
+    log("solo_moves release 1.0.1 (from v102, Squirtle only) loaded");
     Agent::new("pzenigame")
         .on_line(Main, sq_line)
         .status(Pre, *FIGHTER_STATUS_KIND_SPECIAL_LW, sq_pre)

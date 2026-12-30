@@ -1,0 +1,255 @@
+motion_path: null
+altered:
+  '0x106c535c5f':
+    game_script: '0x1552429b43'
+    flags:
+      turn: null
+      loop: null
+      move: null
+      fix_trans: null
+      fix_rot: null
+      fix_scale: null
+      unk_40: null
+      unk_80: null
+      unk_100: null
+      unk_200: null
+      unk_400: null
+      unk_800: null
+      unk_1000: null
+      unk_2000: null
+    blend_frames: 0
+    animations:
+    - !Inserted
+      index: 0
+      changes:
+      - name: '0x17138c538a'
+        unk: 0
+    scripts:
+    - !Inserted
+      index: 0
+      changes:
+      - '0x1b827ad8b0'
+      - '0x16aeecc06f'
+      - '0x17497d5b4f'
+    extra: !Some
+      xlu_start: 0
+      xlu_end: 0
+      cancel_frame: 0
+      no_stop_intp: null
+  '0x1365549903':
+    game_script: '0x189e63a252'
+    flags:
+      turn: null
+      loop: null
+      move: null
+      fix_trans: null
+      fix_rot: null
+      fix_scale: null
+      unk_40: null
+      unk_80: null
+      unk_100: null
+      unk_200: null
+      unk_400: null
+      unk_800: null
+      unk_1000: null
+      unk_2000: null
+    blend_frames: 0
+    animations:
+    - !Inserted
+      index: 0
+      changes:
+      - name: '0x1a79f4ccd4'
+        unk: 0
+    scripts:
+    - !Inserted
+      index: 0
+      changes:
+      - '0x1edab7cb53'
+      - '0x19c715175a'
+      - '0x1aeae5a15e'
+    extra: !Some
+      xlu_start: 0
+      xlu_end: 0
+      cancel_frame: 0
+      no_stop_intp: null
+  '0x17f2738017':
+    game_script: '0x1c13946901'
+    flags:
+      turn: null
+      loop: null
+      move: null
+      fix_trans: null
+      fix_rot: null
+      fix_scale: null
+      unk_40: null
+      unk_80: null
+      unk_100: null
+      unk_200: null
+      unk_400: null
+      unk_800: null
+      unk_1000: null
+      unk_2000: null
+    blend_frames: 0
+    animations:
+    - !Inserted
+      index: 0
+      changes:
+      - name: '0x1e9dca0d53'
+        unk: 0
+    scripts:
+    - !Inserted
+      index: 0
+      changes:
+      - '0x2278cb7b59'
+      - '0x1d7e674a35'
+      - '0x1e61b5e208'
+    extra: !Some
+      xlu_start: 0
+      xlu_end: 0
+      cancel_frame: 0
+      no_stop_intp: null
+  '0x168445fdff':
+    game_script: '0x1b6d34f3b4'
+    flags:
+      turn: null
+      loop: null
+      move: null
+      fix_trans: null
+      fix_rot: null
+      fix_scale: null
+      unk_40: null
+      unk_80: null
+      unk_100: null
+      unk_200: null
+      unk_400: null
+      unk_800: null
+      unk_1000: null
+      unk_2000: null
+    blend_frames: 0
+    animations:
+    - !Inserted
+      index: 0
+      changes:
+      - name: '0x1d7a0c495a'
+        unk: 0
+    scripts:
+    - !Inserted
+      index: 0
+      changes:
+      - '0x2159775fe4'
+      - '0x1c43f32ca1'
+      - '0x1d4bd87f72'
+    extra: !Some
+      xlu_start: 0
+      xlu_end: 0
+      cancel_frame: 0
+      no_stop_intp: null
+  '0x1473540938':
+    game_script: '0x196fc35f61'
+    flags:
+      turn: null
+      loop: null
+      move: null
+      fix_trans: null
+      fix_rot: null
+      fix_scale: null
+      unk_40: null
+      unk_80: null
+      unk_100: null
+      unk_200: null
+      unk_400: null
+      unk_800: null
+      unk_1000: null
+      unk_2000: null
+    blend_frames: 0
+    animations:
+    - !Inserted
+      index: 0
+      changes:
+      - name: '0x1bbb84237c'
+        unk: 0
+    scripts:
+    - !Inserted
+      index: 0
+      changes:
+      - '0x1f1880bb9e'
+      - '0x1a6141a1e6'
+      - '0x1b66019549'
+    extra: !Some
+      xlu_start: 0
+      xlu_end: 0
+      cancel_frame: 0
+      no_stop_intp: null
+  '0x107579e5d1':
+    game_script: '0x154b6822cd'
+    flags:
+      turn: null
+      loop: null
+      move: null
+      fix_trans: null
+      fix_rot: null
+      fix_scale: null
+      unk_40: null
+      unk_80: null
+      unk_100: null
+      unk_200: null
+      unk_400: null
+      unk_800: null
+      unk_1000: null
+      unk_2000: null
+    blend_frames: 0
+    animations:
+    - !Inserted
+      index: 0
+      changes:
+      - name: '0x175000af28'
+        unk: 0
+    scripts:
+    - !Inserted
+      index: 0
+      changes:
+      - '0x1b9b50613e'
+      - '0x16b7c679e1'
+      - '0x175057e2c1'
+    extra: !Some
+      xlu_start: 0
+      xlu_end: 0
+      cancel_frame: 0
+      no_stop_intp: null
+  '0x14e4ce4fee':
+    game_script: '0x19f85919b7'
+    flags:
+      turn: null
+      loop: null
+      move: null
+      fix_trans: null
+      fix_rot: null
+      fix_scale: null
+      unk_40: null
+      unk_80: null
+      unk_100: null
+      unk_200: null
+      unk_400: null
+      unk_800: null
+      unk_1000: null
+      unk_2000: null
+    blend_frames: 0
+    animations:
+    - !Inserted
+      index: 0
+      changes:
+      - name: '0x1b11b71ade'
+        unk: 0
+    scripts:
+    - !Inserted
+      index: 0
+      changes:
+      - '0x1f8f1afd48'
+      - '0x1af6dbe730'
+      - '0x1bf19bd39f'
+    extra: !Some
+      xlu_start: 0
+      xlu_end: 0
+      cancel_frame: 0
+      no_stop_intp: null
+removed: []
