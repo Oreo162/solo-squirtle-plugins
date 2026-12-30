@@ -595,6 +595,7 @@ extern "C" fn sq_line(fighter: &mut L2CFighterCommon) {
         if !is_solo(m) {
             return;
         }
+        perf::frame(entry(m), StatusModule::status_kind(m) == *FIGHTER_STATUS_KIND_SPECIAL_LW);
         fix_move_list_id(entry(m));
         let e = entry(m);
         if SQ_GEN_NOW[e] {
@@ -1240,10 +1241,12 @@ unsafe fn shield_dump(m: *mut smash::app::BattleObjectModuleAccessor, tag: &str)
 }
 
 mod labels;
+mod perf;
 
 #[skyline::main(name = "solo_moves")]
 pub fn main() {
     if std::path::Path::new("sd:/ultimate/solo_verbose.txt").exists() { VERBOSE.store(true, Ordering::Relaxed); }
+    perf::init();
     labels::install();
     install_shell_fragments();
     install_counter_shield_events();
